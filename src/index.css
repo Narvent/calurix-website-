@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-body font-sans antialiased;
+  letter-spacing: 0.16px;
+}
+
+/* ---- Display type (EB Garamond, always light) ---- */
+.display-mega {
+  @apply font-display text-ink;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -1.08px;
+}
+.display-xl {
+  @apply font-display text-ink;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.08;
+  letter-spacing: -0.64px;
+}
+.display-lg {
+  @apply font-display text-ink;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.17;
+  letter-spacing: -0.28px;
+}
+.display-sm {
+  @apply font-display text-ink;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+}
+@media (min-width: 640px) {
+  .display-mega { font-size: 48px; letter-spacing: -1.44px; }
+  .display-xl { font-size: 40px; }
+}
+@media (min-width: 1024px) {
+  .display-mega { font-size: 64px; letter-spacing: -1.92px; }
+  .display-xl { font-size: 48px; letter-spacing: -0.96px; }
+  .display-lg { font-size: 36px; letter-spacing: -0.36px; }
+}
+
+.caption-uppercase {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ---- Atmospheric orbs ---- */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+  animation: orb-drift 24s ease-in-out infinite alternate;
+}
+@keyframes orb-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(40px, -30px, 0) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ---- Visible focus ---- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #0c0a09;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
