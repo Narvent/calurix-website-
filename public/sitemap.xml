@@ -1,77 +1,77 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://{{DOMAIN}}/</loc>
+    <loc>https://calurix-ai-website.vercel.app/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/privacy/</loc>
+    <loc>https://calurix-ai-website.vercel.app/privacy/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/terms/</loc>
+    <loc>https://calurix-ai-website.vercel.app/terms/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/delete-account/</loc>
+    <loc>https://calurix-ai-website.vercel.app/delete-account/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/calories-in-chapati/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/calories-in-chapati/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/is-ugali-good-for-weight-loss/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/is-ugali-good-for-weight-loss/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/nyama-choma-calories/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/nyama-choma-calories/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/pilau-vs-rice-calories/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/pilau-vs-rice-calories/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/mandazi-calories/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/mandazi-calories/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/best-calorie-tracking-app-kenya/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/best-calorie-tracking-app-kenya/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/how-to-count-calories-kenyan-diet/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/how-to-count-calories-kenyan-diet/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/githeri-calories-protein/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/githeri-calories-protein/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/protein-foods-kenya-muscle/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/protein-foods-kenya-muscle/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://{{DOMAIN}}/blog/sukuma-wiki-nutrition/</loc>
+    <loc>https://calurix-ai-website.vercel.app/blog/sukuma-wiki-nutrition/</loc>
     <lastmod>2026-06-12</lastmod>
     <priority>0.7</priority>
   </url>
