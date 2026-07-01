@@ -1,6 +1,4 @@
 import Orb from '../components/Orb.jsx'
-import ImagePlaceholder from '../components/ImagePlaceholder.jsx'
-import { PrimaryButton } from '../components/Button.jsx'
 import { PLAY_STORE_URL } from '../config.js'
 
 export default function FinalCta() {
@@ -13,22 +11,16 @@ export default function FinalCta() {
 
       <div className="relative mx-auto flex max-w-content flex-col items-center gap-8 px-4 text-center sm:px-6">
         <h2 className="display-lg max-w-2xl">Your body goals are one photo away.</h2>
-        <div className="flex flex-col items-center gap-4 sm:flex-row">
-          <PrimaryButton href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-            Download Calurix AI
-          </PrimaryButton>
-          <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-            <ImagePlaceholder
-              name="googleplay-badge.png"
-              ratio="16:9"
-              label="Google Play badge"
-              alt="Get it on Google Play"
-              width={160}
-              height={48}
-              className="h-12 w-40 rounded-lg"
-            />
-          </a>
-        </div>
+        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+          <img
+            src="/assets/images/googleplay-badge.jpg"
+            alt="Get it on Google Play"
+            width={200}
+            height={60}
+            loading="lazy"
+            className="h-14 w-auto rounded-xl transition-opacity hover:opacity-80"
+          />
+        </a>
         <p className="text-sm text-muted">Free to download &middot; Android today, iOS soon.</p>
       </div>
     </section>

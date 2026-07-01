@@ -27,13 +27,13 @@ export const PRICING = {
   },
   yearly: {
     name: 'Yearly',
-    desc: 'One payment covers the full year. Free 3-day trial, saves you KES 2,589 vs monthly.',
-    kes: 6999,
-    usd: 54.99,
+    desc: 'One payment covers the full year. Free 3-day trial, saves you KES 3,588 vs monthly.',
+    kes: 6000,
+    usd: 46.99,
     period: '/year',
     trial: '3-day free trial',
-    note: '≈ KES 583/mo · Save 27%',
-    noteUsd: '≈ $4.58/mo · Save 27%',
+    note: '≈ KES 500/mo · Save 37%',
+    noteUsd: '≈ $3.92/mo · Save 35%',
     featured: true,
   },
 }
@@ -42,7 +42,7 @@ export const PRICING = {
 export const PLAN_FEATURES = [
   'Unlimited AI food photo scanning',
   'Unlimited barcode scanning',
-  'Full Kenyan food database (252+ foods)',
+  'Full Kenyan food database',
   'Global database with 1M+ international foods',
   'Type or say your meal and it logs it',
   'Google Fit sync',
@@ -58,7 +58,7 @@ export const PLAN_FEATURES = [
 // 4 key features shown on each pricing card.
 export const PLAN_HIGHLIGHTS = [
   'Unlimited AI photo scanning',
-  '252+ Kenyan foods and 1M+ global foods',
+  'Kenyan foods and 1M+ global foods',
   'Barcode scanning, text and voice logging',
   'Macro charts, progress photos and water tracking',
 ]

@@ -9,13 +9,13 @@ Stack: Vite + React + Tailwind CSS. Single-page site (`App.jsx` composed of sect
 1. The site is **editorial and quiet** — it must feel like a premium print magazine, not a startup template. No neon, no glassmorphism, no mesh gradients, no dark dev-tool sections.
 2. Display headlines are ALWAYS light weight (300). Never bold a headline.
 3. The ONLY CTA color is near-black ink. Never a green or orange button.
-4. Brand green #2C5F2E appears only as small accents: logo, active nav state, checkmarks, tiny labels. Never as a surface or button fill.
+4. Brand green #2C5F2E appears only as small accents: logo, active nav state, checkmarks, tiny labels — plus the hero H1 headline, which is set in brand green as the one deliberate exception. Never as a surface or button fill.
 5. Pastel gradient orbs are pure atmosphere behind content — never button fills, never text colors.
 6. Every image is a named placeholder the owner will replace with real photos. Never generate or hotlink stock photos.
 7. Mobile-first. Test every section at 375px and 1280px. Must be flawless on both.
-8. Marketing claims must stay defensible: say "Kenya's first AI calorie tracker built on official Kenyan nutrition data (KFCT)" — never "the only calorie app in Kenya/Africa."
+8. Marketing claims must stay defensible: never say "the only calorie app in Kenya/Africa." The "Kenya's first AI calorie tracker built on official Kenyan nutrition data (KFCT)" line is not currently required on-page (the hero leads with the physical-transformation promise instead) — but if it's reintroduced anywhere, it must use this exact phrasing.
 9. Site must stay fast on entry-level Android phones: lazy-load all images below the fold, no animation libraries, CSS transitions only, total JS bundle small.
-10. **There is NO free tier.** Three paid plans only (Weekly KES 249 no trial · Monthly KES 799 3-day trial · Yearly KES 6,999 ≈583/mo 3-day trial saves 27%). All plans unlock the same full feature set. "Free" wording refers only to the free download + 3-day trial — never claim a free plan exists.
+10. **There is NO free tier.** Three paid plans only (Weekly KES 249 no trial · Monthly KES 799 3-day trial · Yearly KES 6,000 ≈500/mo 3-day trial saves ~37% / $46.99 saves ~35% vs monthly). All plans unlock the same full feature set. "Free" wording refers only to the free download + 3-day trial — never claim a free plan exists. Prices live in `src/config.js` — if you change `kes` or `usd` on any plan, recompute the `desc`/`note`/`noteUsd` savings text (and this rule) to match; don't let them drift out of sync.
 
 ## DESIGN SYSTEM (Calurix Editorial)
 
@@ -70,20 +70,25 @@ Macro colors (#FF6B35 calories, #E53935 protein, #FB8C00 carbs, #1E88E5 fats, #2
 
 ## IMAGE SYSTEM
 
-`<ImagePlaceholder name="..." ratio="..." label="..."/>`: a #f0efed block with 1px dashed #d6d3d1 border, correct aspect ratio, centered lucide `Image` icon, and the exact filename it expects (e.g. `assets/images/hero-phone.png`). When the real file exists in `public/assets/images/`, render the image instead automatically (onError fallback to placeholder). Required images — use exactly these names:
+`<ImagePlaceholder name="..." ratio="..." label="..."/>`: a #f0efed block with 1px dashed #d6d3d1 border, correct aspect ratio, centered lucide `Image` icon, and the exact filename it expects (e.g. `assets/images/hero-phone.png`). When the real file exists in `public/assets/images/`, render the image instead automatically (onError fallback to placeholder). Prefer this component over a raw `<img>` for any image that might still be a placeholder — it's the only thing giving a graceful fallback instead of a broken-image icon.
 
-- `hero-phone.png` — phone mockup, food-scan screen (ratio 9:19)
+Once a section's real photos are locked in and rendered via a plain `<img>` (Hero, Founder, FinalCta, Testimonials currently do this), these are the actual filenames in use — keep this list in sync with `public/assets/images/` rather than the other way around:
+
+- `hero-phone.png`, `hero-phone-2.png` — dual phone mockup in the hero (front: food-scan screen, behind: results screen, ratio ~9:19 each)
 - `scan-demo.png` — photo being snapped of a Kenyan plate (4:3)
 - `food-ugali.jpg`, `food-nyamachoma.jpg`, `food-pilau.jpg`, `food-chapati.jpg`, `food-mandazi.jpg`, `food-sukumawiki.jpg` — square food cards (1:1)
-- `founder-1.jpg`, `founder-2.jpg` — founder physique/lifestyle shots (3:4)
+- `founder-1.png` — single founder photo (ratio ~3:4); there is no `founder-2` anymore
 - `app-home.png`, `app-results.png`, `app-progress.png` — app screenshots (9:19)
-- `testimonial-1.jpg` … `testimonial-4.jpg` — user avatars (1:1)
-- `mascot.png` — red panda mascot (transparent PNG)
-- `googleplay-badge.png` — official Google Play badge
+- `testimonial-natasha.png`, `testimonial-benard.png`, `testimonial-sheila.png` — full review-card screenshots (real named reviewers), rendered image-only with no separate quote/name markup — keep filenames matched to the reviewer's name if more are added
+- `mascot.png` — full red-panda illustration (landscape scene, not pre-cropped)
+- `favicon-mascot.png` — circular crop of the mascot's face, transparent outside the circle, used as the browser favicon (`index.html`'s `<link rel="icon">`). Regenerate this the same way (crop to a square around the face, apply a circular alpha mask) if `mascot.png` is ever replaced — don't point the favicon straight at a rectangular source image.
+- `googleplay-badge.jpg` — official Google Play badge
 - `og-cover.png` — Open Graph / social share cover
 
 Real custom icons live in `public/assets/icons/`. Use these wherever they fit; fallback to lucide-react. NEVER use emojis as icons. NEVER draw generic inline-SVG blob icons.
 
 ## Lead capture
 
-While `PLAY_STORE_URL` in `src/config.js` is empty, every Download CTA opens the waitlist modal (email → Supabase table `website_leads` via `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`). When the Play Store listing goes live, set `PLAY_STORE_URL` and all CTAs link straight to it.
+**Current state (app not yet on Play Store):** `PLAY_STORE_URL` in `src/config.js` is `'#'` and every Download CTA / Google Play badge just links to that placeholder — there is no waitlist modal wired up yet, so clicks currently do nothing useful. This is intentional and deferred until the app actually ships.
+
+**Planned behavior once the app is close to launch:** while `PLAY_STORE_URL` is still empty, every Download CTA should open a waitlist modal (email → Supabase table `website_leads` via `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`) instead of linking to `#`. Once the Play Store listing goes live, set `PLAY_STORE_URL` and all CTAs link straight to it. Neither the modal nor the Supabase wiring exists in code yet — build it when asked, not proactively.

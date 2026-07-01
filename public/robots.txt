@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://calurix-ai-website.vercel.app/sitemap.xml
+Sitemap: https://calurixai.dpdns.org/sitemap.xml
