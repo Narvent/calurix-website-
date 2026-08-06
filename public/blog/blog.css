@@ -181,6 +181,13 @@ thead th {
 }
 tbody tr:last-child td { border-bottom: none; }
 
+/* Wraps a table so it scrolls inside itself instead of pushing the page wide. */
+.tablewrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tablewrap table { min-width: 440px; }
+
 .source-note {
   color: var(--muted);
   font-size: 13px;

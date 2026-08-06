@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, Minus } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading.jsx'
 import { PrimaryButton, OutlineButton } from '../components/Button.jsx'
-import { PRICING, PLAN_FEATURES, PLAN_HIGHLIGHTS, PLAY_STORE_URL } from '../config.js'
+import { PRICING, PLAN_FEATURES, PLAY_STORE_URL } from '../config.js'
 
 function formatPrice(plan, currency) {
   if (currency === 'KES') return `KES ${plan.kes.toLocaleString()}`
@@ -19,7 +19,7 @@ export default function Pricing() {
         <SectionHeading
           eyebrow="Pricing"
           title="One app. Three ways to pay."
-          sub="Every plan unlocks everything. Try it free for 3 days on Monthly or Yearly. Cancel anytime."
+          sub="Every plan gives you the whole app. The plans differ in how much you can scan, log and ask each day. Try it free for 3 days on Monthly or Yearly. Cancel anytime."
         />
 
         {/* Currency toggle */}
@@ -57,9 +57,13 @@ export default function Pricing() {
                   <h3 className={`text-xl font-medium ${featured ? 'text-white' : 'text-ink'}`}>
                     {plan.name}
                   </h3>
-                  {featured && (
-                    <span className="caption-uppercase rounded-full bg-white/15 px-3 py-1 text-white">
-                      Best value
+                  {plan.badge && (
+                    <span
+                      className={`caption-uppercase rounded-full px-3 py-1 ${
+                        featured ? 'bg-white/15 text-white' : 'bg-surface-strong text-ink'
+                      }`}
+                    >
+                      {plan.badge}
                     </span>
                   )}
                 </div>
@@ -96,9 +100,18 @@ export default function Pricing() {
                 </p>
 
                 <ul className={`mt-5 flex flex-col gap-2 text-sm ${featured ? 'text-white/80' : 'text-body'}`}>
-                  {PLAN_HIGHLIGHTS.map((h) => (
+                  {plan.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
                       <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? 'text-white/60' : 'text-brand-green'}`} aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                  {plan.excludes.map((h) => (
+                    <li
+                      key={h}
+                      className={`flex items-start gap-2 ${featured ? 'text-white/50' : 'text-muted'}`}
+                    >
+                      <Minus className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       {h}
                     </li>
                   ))}
@@ -142,6 +155,10 @@ export default function Pricing() {
         {/* Full feature list */}
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-hairline bg-surface-card p-8">
           <h3 className="display-sm text-center">Every plan includes</h3>
+          <p className="mt-2 text-center text-sm text-muted">
+            No plan is a stripped-down version. Daily scan, voice and coach limits are what change
+            between them.
+          </p>
           <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {PLAN_FEATURES.map((f) => (
               <li key={f} className="flex items-start gap-2.5 text-base text-body">
@@ -152,7 +169,9 @@ export default function Pricing() {
           </ul>
         </div>
 
-        <p className="mt-8 text-center text-sm text-muted">Pay with M-Pesa or card.</p>
+        <p className="mt-8 text-center text-sm text-muted">
+          Billed securely through Google Play. Cancel anytime in your Google Play subscriptions.
+        </p>
       </div>
     </section>
   )

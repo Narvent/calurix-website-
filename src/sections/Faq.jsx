@@ -16,8 +16,8 @@ const FAQS = [
     a: 'You need a connection for photo scans, since the analysis happens securely in the cloud. Browsing your history, logged meals and progress works offline, and the app is light on data — scans are compressed before upload.',
   },
   {
-    q: 'How do I pay — M-Pesa?',
-    a: 'Yes. Subscriptions are paid with M-Pesa via STK push — you get the prompt on your phone and confirm with your PIN. Card payment is also supported.',
+    q: 'How do I pay for a subscription?',
+    a: 'Through Google Play, using whatever payment method you already have set up on your Google account. Your subscription lives in Google Play, so you can see it, change plan or cancel any time under Payments and subscriptions — cancelling stops the next renewal and you keep access until the period you paid for ends.',
   },
   {
     q: 'Is my data private?',
